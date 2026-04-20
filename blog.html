@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — SONGSELECT PETS</title>
+  <meta name="description" content="Pet care tips, product guides, and industry insights from SONGSELECT PETS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; }
+    .blog-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: box-shadow .3s, transform .3s;
+    }
+    .blog-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .blog-card-img {
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; background: var(--bg-alt);
+    }
+    .blog-card-body { padding: 24px; }
+    .blog-date { font-size: .8rem; color: var(--text-light); margin-bottom: 8px; }
+    .blog-card-body h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .blog-card-body h3 a { color: var(--dark); transition: color .2s; }
+    .blog-card-body h3 a:hover { color: var(--brand); }
+    .blog-card-body p { font-size: .9rem; color: var(--text-light); line-height: 1.6; }
+    .blog-tags { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .blog-tag {
+      font-size: .75rem; background: var(--brand-light); color: var(--brand);
+      padding: 3px 10px; border-radius: 50px; font-weight: 500;
+    }
+    .empty-state {
+      text-align: center; padding: 80px 20px;
+    }
+    .empty-state p { color: var(--text-light); font-size: 1.05rem; margin-top: 12px; }
+    .empty-state a { color: var(--brand); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-paw">🐾</span> SONGSELECT <span>PETS</span></a>
+    <div class="nav-links">
+      <a href="index.html#products" class="nav-dropdown">Products
+        <div class="dropdown-menu">
+          <a href="products/snuffle-mat.html">🧶 Snuffle Mat</a>
+          <a href="products/slow-feeder-bowl.html">🥣 Slow Feeder Bowl</a>
+          <a href="products/lick-mat.html">👅 Lick Mat</a>
+          <a href="products/pet-toy-set.html">🧸 Pet Toy Set</a>
+          <a href="products/grooming-kit.html">✂️ Grooming Kit</a>
+          <a href="products/leash-harness-set.html">🦮 Leash & Harness Set</a>
+        </div>
+      </a>
+      <a href="blog/">Blog</a>
+      <a href="index.html#why-us">Why Us</a>
+      <a href="about.html">About Us</a>
+      <a href="index.html#quote" class="btn-quote">Get Free Quote</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Blog</div>
+    <h1>Pet Care &amp; Industry Blog</h1>
+    <p>Tips, guides, and insights for pet product retailers and pet lovers.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="blog-grid" id="blogGrid">
+      <!-- Blog posts loaded by script below -->
+    </div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <h2>✍️ No articles yet</h2>
+      <p>Articles will appear here once published via the <a href="/admin/">content manager</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <h4>🐾 SONGSELECT PETS</h4>
+        <p>Premium pet supplies wholesale — factory direct.</p>
+        <p style="margin-top: 16px; font-size: .85rem;">
+          📍 Guangdong, China<br>
+          📧 hello@songselectpets.com<br>
+          📞 +86 755 1234 5678
+        </p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <div class="footer-links">
+          <a href="products/snuffle-mat.html">Snuffle Mat</a>
+          <a href="products/slow-feeder-bowl.html">Slow Feeder Bowl</a>
+          <a href="products/lick-mat.html">Lick Mat</a>
+          <a href="products/pet-toy-set.html">Pet Toy Set</a>
+          <a href="products/grooming-kit.html">Grooming Kit</a>
+          <a href="products/leash-harness-set.html">Leash & Harness</a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <div class="footer-links">
+          <a href="about.html">About Us</a>
+          <a href="blog/">Blog</a>
+          <a href="index.html#quote">Get Quote</a>
+        </div>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <div class="footer-links">
+          <a href="#">FAQ</a>
+          <a href="#">Shipping Info</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 SONGSELECT PETS. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Load blog index (generated by build-blog.sh)
+  fetch('blog/index.json')
+    .then(r => r.ok ? r.json() : [])
+    .then(posts => {
+      const grid = document.getElementById('blogGrid');
+      const empty = document.getElementById('emptyState');
+      if (!posts.length) { empty.style.display = 'block'; return; }
+      // Sort by date descending
+      posts.sort((a, b) => b.date.localeCompare(a.date));
+      posts.forEach(post => {
+        const tags = (post.tags || []).map(t => `<span class="blog-tag">${t}</span>`).join('');
+        grid.innerHTML += `
+          <div class="blog-card">
+            <div class="blog-card-img" style="${post.image ? `background:url('${post.image}') center/cover` : ''}">${post.image ? '' : '📝'}</div>
+            <div class="blog-card-body">
+              <div class="blog-date">${post.date}</div>
+              <h3><a href="blog/${post.slug}.html">${post.title}</a></h3>
+              <p>${post.description || ''}</p>
+              ${tags ? `<div class="blog-tags">${tags}</div>` : ''}
+            </div>
+          </div>`;
+      });
+    })
+    .catch(() => { document.getElementById('emptyState').style.display = 'block'; });
+</script>
+
+</body>
+</html>
